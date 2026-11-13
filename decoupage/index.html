@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DÉCOUPAGE generates long multi-shot videos with screenplay control over framing, dialogue, and sound.">
+  <title>DÉCOUPAGE | Directorial Audio-Visual Control</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell nav">
+      <a class="wordmark" href="#main">DÉCOUPAGE</a>
+      <nav aria-label="Main navigation">
+        <a href="#method">Method</a>
+        <a href="#demos">Demos</a>
+        <a href="supplementary/index.html">Supplementary</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <h1 id="title">DÉCOUPAGE</h1>
+        <p class="subtitle">Directorial Audio-Visual Control for Long Multi-Shot Video Generation</p>
+        <ul class="authors" aria-label="Authors">
+          <li><a href="https://github.com/wyf0824">Yifan Wang</a><sup>1,2</sup></li>
+          <li>Hao Ouyang<sup>2</sup></li>
+          <li>Qiuyu Wang<sup>2</sup></li>
+          <li>Yihao Meng<sup>1,2</sup></li>
+          <li>Wen Wang<sup>3</sup></li>
+          <li>Zeyue Tian<sup>1</sup></li>
+          <li>Yichong Lu<sup>1,2</sup></li>
+          <li>Hanlin Wang<sup>1,2</sup></li>
+          <li>Qingyan Bai<sup>1,2</sup></li>
+          <li>Zichen Liu<sup>1,2</sup></li>
+          <li>Yujun Shen<sup>2</sup></li>
+          <li>Qifeng Chen<sup>1</sup></li>
+        </ul>
+        <ul class="affiliations" aria-label="Affiliations">
+          <li><sup>1</sup> The Hong Kong University of Science and Technology</li>
+          <li><sup>2</sup> Ant Group</li>
+          <li><sup>3</sup> Zhejiang University</li>
+        </ul>
+        <p class="intro">Generate a scene from a screenplay. Specify when the camera cuts, who speaks, and what the audience hears across shots.</p>
+        <div class="actions">
+          <a class="button primary" href="assets/paper.pdf">Read the paper <span aria-hidden="true">↗</span></a>
+          <a class="button" href="supplementary/index.html">Supplementary materials <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="hero-film">
+        <video controls playsinline preload="none" poster="assets/trumpet.jpg" aria-label="The Trumpet Deal, a 60-second generated scene">
+          <source src="supplementary/assets/videos/long-trumpet-deal.mp4" type="video/mp4">
+          <a href="supplementary/assets/videos/long-trumpet-deal.mp4">Open The Trumpet Deal video</a>
+        </video>
+        <figcaption><strong>The Trumpet Deal</strong><span>60 seconds · 8 shots</span></figcaption>
+      </figure>
+    </section>
+
+    <section id="method" class="section method" aria-labelledby="method-title">
+      <h2 id="method-title">How it works</h2>
+      <div class="method-content">
+        <p>DÉCOUPAGE takes a screenplay with shot descriptions, dialogue, and ambient sound. It uses separate timelines for the image and the soundtrack, so a line can continue across a cut to the listener.</p>
+        <dl>
+          <div><dt>Visual direction</dt><dd>Set the timing of cuts and describe the framing, characters, and actions in each shot.</dd></div>
+          <div><dt>Audio direction</dt><dd>Assign lines to characters and specify when they speak, when they pause, and what else is audible.</dd></div>
+          <div><dt>Lip sync control</dt><dd>Selective audio-to-video routing reduces unwanted mouth movement when the speaker is off screen.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="demos" class="section" aria-labelledby="demos-title">
+      <div class="section-heading">
+        <h2 id="demos-title">Generated scenes</h2>
+        <a href="supplementary/index.html#long-form">See all results <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="film-grid">
+        <figure>
+          <video controls playsinline preload="none" poster="assets/visiting.jpg" aria-label="Across the Glass, a 60-second generated scene">
+            <source src="supplementary/assets/videos/long-visiting-room.mp4" type="video/mp4">
+            <a href="supplementary/assets/videos/long-visiting-room.mp4">Open Across the Glass video</a>
+          </video>
+          <figcaption><strong>Across the Glass</strong><span>60 seconds · 7 shots</span></figcaption>
+        </figure>
+        <figure>
+          <video controls playsinline preload="none" poster="assets/train.jpg" aria-label="Conversation on a Moving Train, a 15-second generated scene">
+            <source src="supplementary/assets/videos/01-train-conversation.mp4" type="video/mp4">
+            <a href="supplementary/assets/videos/01-train-conversation.mp4">Open Conversation on a Moving Train video</a>
+          </video>
+          <figcaption><strong>Conversation on a Moving Train</strong><span>15 seconds</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section comparisons" aria-labelledby="comparisons-title">
+      <h2 id="comparisons-title">Compare the results</h2>
+      <a class="comparison-link" href="supplementary/index.html#comparison">
+        <strong>Baseline comparison</strong>
+        <span>Two scenes, four generators, and the shared screenplays.</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+      <a class="comparison-link" href="supplementary/index.html#controller-ablation">
+        <strong>Lip sync control</strong>
+        <span>Watch the visible listener during off-screen dialogue.</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>DÉCOUPAGE</span>
+      <a href="https://github.com/wyf0824?tab=repositories">GitHub · @wyf0824 <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Supplementary video results for DÉCOUPAGE: Directorial Audio-Visual Control for Long Multi-Shot Video Generation."
+    />
+    <meta name="theme-color" content="#090b10" />
+    <title>DÉCOUPAGE · Supplementary Material</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23090b10'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%23464a54' stroke-width='2'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia' font-style='italic' font-size='34' fill='%23ff6b42'%3ED%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css?v=20261114-controller-prompts" />
+    <script src="assets/long-form-cases.js?v=20260926-survival-trust-merged" defer></script>
+    <script src="script.js?v=20260925-paper-update" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#long-form">Skip to video results</a>
+
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="DÉCOUPAGE home">
+        <span class="wordmark-mark" aria-hidden="true">D</span>
+        <span>DÉCOUPAGE</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a class="nav-link active" href="#long-form">60s results</a>
+        <a class="nav-link" href="#results">15s results</a>
+        <a class="nav-link" href="#comparison">Comparison</a>
+        <a class="nav-link" href="#role-assignment">Speaker assignment</a>
+        <a class="nav-link" href="#controller-ablation">Lip Sync Control</a>
+        <a class="nav-link" href="#abstract">Abstract</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="paper-intro" aria-labelledby="paper-title">
+        <div class="eyebrow-row">
+          <p class="eyebrow">Supplementary Material</p>
+          <p class="paper-meta"><span>Joint audio-video</span><span>Multi-shot</span><span>Long-form</span></p>
+        </div>
+        <h1 id="paper-title">
+          <strong class="title-name">DÉCOUPAGE:</strong>&nbsp;<span class="title-rest">Directorial Audio-Visual Control for Long Multi-Shot Video Generation</span>
+        </h1>
+        <p class="intro-note">
+          Generated examples with synchronized visual direction, dialogue timing, and ambient sound.
+          Use headphones for the full audiovisual result.
+        </p>
+      </section>
+
+      <section class="comparison-section" id="comparison" aria-labelledby="comparison-title">
+        <div class="section-heading comparison-heading">
+          <div>
+            <p class="section-kicker">Qualitative Results · Baseline Comparison</p>
+            <h2 id="comparison-title">Same screenplay, different generators</h2>
+            <p class="section-description">
+              Selected 15-second prompts shown under matched screenplay conditioning. Both examples compare four generators.
+              MiniMax-H3 scores and single-GPU generation times were measured with 14.375-second clips.
+            </p>
+          </div>
+        </div>
+
+        <div class="comparison-grid">
+          <article class="model-card reveal">
+            <header>
+              <div>
+                <p class="model-order">01 · Baseline</p>
+                <h3>LTX 2.3 Base</h3>
+              </div>
+              <span class="model-badge">Text</span>
+            </header>
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" aria-label="LTX 2.3 Base result for the Tense Kitchen Exchange prompt">
+                <source src="assets/videos/kitchen-exchange-base.mp4" type="video/mp4" />
+                Your browser does not support embedded MP4 video.
+              </video>
+              <span class="duration-badge" aria-hidden="true">00:15</span>
+            </div>
+            <p class="model-note">Text-conditioned baseline.</p>
+          </article>
+
+          <article class="model-card reveal">
+            <header>
+              <div>
+                <p class="model-order">02 · Baseline</p>
+                <h3>MOVA <span>(I2VA)</span></h3>
+              </div>
+              <span class="model-badge">Image</span>
+            </header>
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" aria-label="MOVA I2VA result for the Tense Kitchen Exchange prompt">
+                <source src="assets/videos/kitchen-exchange-mova.mp4" type="video/mp4" />
+                Your browser does not support embedded MP4 video.
+              </video>
+              <span class="duration-badge" aria-hidden="true">00:15</span>
+            </div>
+            <p class="model-note">I2VA, conditioned on the first frame of the 14.375-second MiniMax-H3 clip.</p>
+          </article>
+
+          <article class="model-card reveal">
+            <header>
+              <div>
+                <p class="model-order">03 · Baseline</p>
+                <div class="model-heading-row">
+                  <h3>MiniMax-H3</h3>
+                  <span class="model-runtime">About 42 min <small>generation time · single H20 GPU</small></span>
+                </div>
+              </div>
+              <span class="model-badge">A/V</span>
+            </header>
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" aria-label="MiniMax-H3 result for the Tense Kitchen Exchange prompt">
+                <source src="assets/videos/kitchen-exchange-minimax.mp4" type="video/mp4" />
+                Your browser does not support embedded MP4 video.
+              </video>
+              <span class="duration-badge" aria-hidden="true">00:15</span>
+            </div>
+            <p class="model-note">MiniMax-H3 generation using its native prompt format. <strong class="lip-sync-score">Lip Sync Score: 7.141.</strong></p>
+          </article>
+
+          <article class="model-card model-card-featured reveal">
+            <header>
+              <div>
+                <p class="model-order">04 · Our Method</p>
+                <div class="model-heading-row">
+                  <h3>Ours</h3>
+                  <span class="model-runtime">About 7.5 min <small>generation time · single H20 GPU</small></span>
+                </div>
+              </div>
+              <span class="model-badge">A/V</span>
+            </header>
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" aria-label="Our result for the Tense Kitchen Exchange prompt">
+                <source src="assets/videos/kitchen-exchange-ours.mp4" type="video/mp4" />
+                Your browser does not support embedded MP4 video.
+              </video>
+              <span class="duration-badge" aria-hidden="true">00:15</span>
+            </div>
+            <p class="model-note">Our joint audio-video generation. <strong class="lip-sync-score">Lip Sync Score: 3.366.</strong></p>
+          </article>
+        </div>
+
+        <div class="shared-prompt reveal">
+          <div class="shared-prompt-header">
+            <div>
+              <p class="section-kicker">Shared Screenplay</p>
+              <h3>Full generation prompt</h3>
+            </div>
+            <div class="detail-controls" aria-label="Comparison prompt detail controls">
+              <button type="button" data-details-action="open">Expand prompt</button>
+              <button type="button" data-details-action="close">Collapse</button>
+            </div>
+          </div>
+
+          <div class="case-details" data-prompt-details>
+            <details>
+              <summary><span>Visual</span><span class="summary-hint">Global caption &amp; characters</span></summary>
+              <div class="detail-body">
+                <p>A dimly lit kitchen scene with persistent green-tinted lighting where a man and an older woman are engaged in a tense interaction.</p>
+                <dl class="character-list">
+                  <div><dt>Character 1</dt><dd>Adult male with short black hair, wearing a black high-collared coat.</dd></div>
+                  <div><dt>Character 2</dt><dd>Older adult female with short grey hair, wearing a green patterned short-sleeve shirt and large round earrings.</dd></div>
+                </dl>
+              </div>
+            </details>
+            <details>
+              <summary><span>Shots</span><span class="summary-hint">5 timed cuts</span></summary>
+              <ol class="timeline detail-body">
+                <li><time>00–02.5s</time><p>Close-up of Character 1 looking down with a serious expression before raising his gaze.</p></li>
+                <li><time>02.5–04.5s</time><p>Close-up of Character 2 in the kitchen, smiling gently while maintaining eye contact.</p></li>
+                <li><time>04.5–09.5s</time><p>Close-up of Character 1 looking forward intensely, with subtle movements of his head and jaw.</p></li>
+                <li><time>09.5–12s</time><p>Over-the-shoulder view from Character 1’s perspective, showing Character 2 seated at a kitchen table as she picks up a cigarette.</p></li>
+                <li><time>12–15s</time><p>Character 2 places the cigarette in her mouth and ignites it with a red lighter, looking up towards Character 1.</p></li>
+              </ol>
+            </details>
+            <details>
+              <summary><span>Speech</span><span class="summary-hint">Voice direction &amp; timed dialogue</span></summary>
+              <div class="detail-body">
+                <p class="voice-caption"><strong>Voice direction.</strong> Character 1 speaks with a low, serious male voice, while Character 2 has a gentle, raspy older female voice.</p>
+                <div class="transcript">
+                  <p><time>00.0–03.0</time><strong>Character 1</strong><span>Then I think it’s time for me to know a few more things.</span></p>
+                  <p><time>03.0–04.6</time><strong>Character 2</strong><span>So do I.</span></p>
+                  <p><time>04.6–10.3</time><strong>Character 1</strong><span>Tell me how I separated my mind from my body without jacking in. Tell me how I stopped...</span></p>
+                  <p><time>10.3–12.2</time><strong>Character 1</strong><span>Tell me just what the hell is happening to me.</span></p>
+                  <p class="silence"><time>12.2–15.0</time><strong>No speech</strong></p>
+                </div>
+              </div>
+            </details>
+            <details>
+              <summary><span>Sound</span><span class="summary-hint">Ambient audio</span></summary>
+              <p class="detail-body sound-copy">A faint, continuous low-frequency ambient room hum.</p>
+            </details>
+          </div>
+        </div>
+
+        <div class="comparison-subcase reveal" id="ruined-outpost-comparison">
+          <div>
+            <p class="section-kicker">Additional qualitative comparison</p>
+            <h3>Remorse at a ruined outpost</h3>
+            <p>Character 1 continues speaking while the camera alternates between the speaker and Character 2’s reaction.</p>
+          </div>
+        </div>
+
+        <div class="comparison-grid">
+          <article class="model-card reveal">
+            <header>
+              <div>
+                <p class="model-order">01 · Baseline</p>
+                <h3>LTX 2.3 Base</h3>
+              </div>
+              <span class="model-badge">Text</span>
+            </header>
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" aria-label="LTX 2.3 Base result for the ruined military outpost prompt">
+                <source src="assets/videos/ruined-outpost-base.mp4" type="video/mp4" />
+                Your browser does not support embedded MP4 video.
+              </video>
+              <span class="duration-badge" aria-hidden="true">00:15</span>
+            </div>
+            <p class="model-note">Text-conditioned joint audio-video baseline.</p>
+          </article>
+
+          <article class="model-card reveal">
+            <header>
+              <div>
+                <p class="model-order">02 · Baseline</p>
+                <h3>MOVA <span>(I2VA)</span></h3>
+              </div>
+              <span class="model-badge">I2VA</span>
+            </header>
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" aria-label="MOVA result for the ruined military outpost prompt">
+                <source src="assets/videos/ruined-outpost-mova.mp4" type="video/mp4" />
+                Your browser does not support embedded MP4 video.
+              </video>
+              <span class="duration-badge" aria-hidden="true">00:15</span>
+            </div>
+            <p class="model-note">I2VA, conditioned on the first frame of the 14.375-second MiniMax-H3 clip.</p>
+          </article>
+
+          <article class="model-card reveal">
+            <header>
+              <div>
+                <p class="model-order">03 · Baseline</p>
+                <div class="model-heading-row">
+                  <h3>MiniMax-H3</h3>
+                  <span class="model-runtime">About 42 min <small>generation time · single H20 GPU</small></span>
+                </div>
+              </div>
+              <span class="model-badge">A/V</span>
+            </header>
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" aria-label="MiniMax-H3 result for the ruined military outpost prompt">
+                <source src="assets/videos/ruined-outpost-minimax.mp4" type="video/mp4" />
+                Your browser does not support embedded MP4 video.
+              </video>
+              <span class="duration-badge" aria-hidden="true">00:15</span>
+            </div>
+            <p class="model-note">Joint audio-video generation from the shared 15s screenplay. <strong class="lip-sync-score">Lip Sync Score: 7.343.</strong></p>
+          </article>
+
+          <article class="model-card model-card-featured reveal">
+            <header>
+              <div>
+                <p class="model-order">04 · Our Method</p>
+                <div class="model-heading-row">
+                  <h3>Ours</h3>
+                  <span class="model-runtime">About 7.5 min <small>generation time · single H20 GPU</small></span>
+                </div>
+              </div>
+              <span class="model-badge">A/V</span>
+            </header>
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" aria-label="Our result for the ruined military outpost prompt">
+                <source src="assets/videos/ruined-outpost-ours.mp4" type="video/mp4" />
+                Your browser does not support embedded MP4 video.
+              </video>
+              <span class="duration-badge" aria-hidden="true">00:15</span>
+            </div>
+            <p class="model-note">Our joint audio-video generation. <strong class="lip-sync-score">Lip Sync Score: 3.983.</strong></p>
+          </article>
+        </div>
+
+        <div class="shared-prompt reveal">
+          <div class="shared-prompt-header">
+            <div>
+              <p class="section-kicker">Shared Screenplay</p>
+              <h3>Full generation prompt</h3>
+            </div>
+            <div class="detail-controls" aria-label="Second comparison prompt detail controls">
+              <button type="button" data-details-action="open">Expand prompt</button>
+              <button type="button" data-details-action="close">Collapse</button>
+            </div>
+          </div>
+          <div class="case-details" data-prompt-details>
+            <details>
+              <summary><span>Visual</span><span class="summary-hint">Global caption &amp; characters</span></summary>
+              <div class="detail-body">
+                <p>Two soldiers interact in a sunlit, ruined outdoor military setting.</p>
+                <dl class="character-list">
+                  <div><dt>Character 1</dt><dd>Adult male with short brown hair, wearing a green military shirt, with dirt on his face.</dd></div>
+                  <div><dt>Character 2</dt><dd>Adult male with messy brown hair, wearing a green military shirt, with dirt and blood on his face and holding a small dark book.</dd></div>
+                </dl>
+              </div>
+            </details>
+            <details>
+              <summary><span>Shots</span><span class="summary-hint">5 timed cuts</span></summary>
+              <ol class="timeline detail-body">
+                <li><time>00–02.5s</time><p>Low-angle medium close-up of Character 1 looking down, framed against ruined wooden beams and a clear blue sky.</p></li>
+                <li><time>02.5–05s</time><p>Medium close-up of Character 2 sitting and looking upward with an emotional, dirt-streaked and bloodied face.</p></li>
+                <li><time>05–09s</time><p>Low-angle medium close-up of Character 1 continuing to look down and react against the ruined wooden structure.</p></li>
+                <li><time>09–13s</time><p>Medium shot of Character 2 sitting with a small book in his lap and looking upward while other soldiers walk in the dusty background.</p></li>
+                <li><time>13–15s</time><p>Low-angle medium close-up of Character 1 looking down with a serious expression.</p></li>
+              </ol>
+            </details>
+            <details>
+              <summary><span>Speech</span><span class="summary-hint">Voice direction &amp; timed dialogue</span></summary>
+              <div class="detail-body">
+                <p class="voice-caption"><strong>Voice direction.</strong> Character 1 speaks with a calm, serious, and remorseful male voice.</p>
+                <div class="transcript">
+                  <p><time>00.0–01.6</time><strong>Character 1</strong><span>I didn’t know who you were.</span></p>
+                  <p class="silence"><time>01.6–05.7</time><strong>No speech</strong></p>
+                  <p><time>05.7–09.4</time><strong>Character 1</strong><span>You’ve done more than any other man could have done in the service of his country.</span></p>
+                  <p><time>09.4–15.0</time><strong>Character 1</strong><span>And I’ve never been more wrong about someone in my life. I hope one day you can forgive me.</span></p>
+                </div>
+              </div>
+            </details>
+            <details>
+              <summary><span>Sound</span><span class="summary-hint">Ambient audio</span></summary>
+              <p class="detail-body sound-copy">Faint outdoor wind and quiet ambient murmur.</p>
+            </details>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="results-section" id="results" aria-labelledby="results-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Qualitative 15s Results</p>
+            <h2 id="results-title">15-second generations</h2>
+          </div>
+          <div class="detail-controls" aria-label="Prompt detail controls">
+            <button type="button" data-details-action="open">Expand prompts</button>
+            <button type="button" data-details-action="close">Collapse all</button>
+          </div>
+        </div>
+
+        <div class="video-grid">
+          <article class="case-card reveal" data-case="01">
+            <header class="case-header">
+              <div>
+                <p class="case-index">15 seconds</p>
+                <h3>Conversation on a moving train</h3>
+              </div>
+              <span class="case-tag">4 shots</span>
+            </header>
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" aria-label="Generated train conversation">
+                <source src="assets/videos/01-train-conversation.mp4" type="video/mp4" />
+                Your browser does not support embedded MP4 video.
+              </video>
+              <span class="duration-badge" aria-hidden="true">00:15</span>
+            </div>
+            <div class="case-details" data-prompt-details>
+              <details>
+                <summary><span>Visual</span><span class="summary-hint">Scene &amp; characters</span></summary>
+                <div class="detail-body">
+                  <p>Two people sit opposite each other on a moving train.</p>
+                  <dl class="character-list">
+                    <div><dt>Character 1</dt><dd>Adult male with short dark hair and stubble, wearing a blue collared shirt and a dark patterned jacket.</dd></div>
+                    <div><dt>Character 2</dt><dd>Adult female with dark shoulder-length hair, wearing a bright blue top.</dd></div>
+                  </dl>
+                </div>
+              </details>
+              <details>
+                <summary><span>Shots</span><span class="summary-hint">4 timed cuts</span></summary>
+                <ol class="timeline detail-body">
+                  <li><time>00–04s</time><p>Close-up of Character 1 looking down, then raising his eyes to look forward.</p></li>
+                  <li><time>04–07s</time><p>Close-up of Character 2 smiling and looking forward.</p></li>
+                  <li><time>07–11s</time><p>Close-up of Character 1 looking forward with a shifting expression.</p></li>
+                  <li><time>11–15s</time><p>Profile view of both characters facing each other, with a blurry green landscape passing by through the train window.</p></li>
+                </ol>
+              </details>
+              <details>
+                <summary><span>Speech</span><span class="summary-hint">Timed dialogue</span></summary>
+                <div class="transcript detail-body">
+                  <p><time>00.0–05.7</time><strong>Character 2</strong><span>You’re going to move to India and become a guru. I’ll find myself in the mountains.</span></p>
+                  <p class="silence"><time>05.7–08.4</time><strong>No speech</strong></p>
+                  <p><time>08.4–11.2</time><strong>Character 1</strong><span>Well, maybe you’ll have a cup of coffee with me before you go.</span></p>
+                  <p><time>11.2–15.0</time><strong>Character 2</strong><span>Yeah, I’d like to do that and put it to the test.</span></p>
+                </div>
+              </details>
+              <details>
+                <summary><span>Sound</span><span class="summary-hint">Ambient audio</span></summary>
+                <p class="detail-body sound-copy">Persistent rhythmic rattling and low rumbling of a moving train carriage.</p>
+              </details>
+            </div>
+          </article>
+
+          <article class="case-card reveal" data-case="02">
+            <header class="case-header">
+              <div>
+                <p class="case-index">15 seconds</p>
+                <h3>Marshals on a moving ferry</h3>
+              </div>
+              <span class="case-tag">4 shots</span>
+            </header>
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" aria-label="Generated ferry conversation">
+                <source src="assets/videos/02-ferry-marshals.mp4" type="video/mp4" />
+                Your browser does not support embedded MP4 video.
+              </video>
+              <span class="duration-badge" aria-hidden="true">00:15</span>
+            </div>
+            <div class="case-details" data-prompt-details>
+              <details>
+                <summary><span>Visual</span><span class="summary-hint">Scene &amp; characters</span></summary>
+                <div class="detail-body">
+                  <p>Two men in fedoras and trench coats stand and interact on the deck of a moving ferry under a cloudy sky.</p>
+                  <dl class="character-list">
+                    <div><dt>Character 1</dt><dd>Male, wearing a brown fedora with a black band, a tan trench coat, a white collared shirt, and a patterned reddish-brown tie.</dd></div>
+                    <div><dt>Character 2</dt><dd>Male, wearing a dark grey fedora with a black band, a grey trench coat, a white shirt, a patterned tie, and a small bandage on his right forehead.</dd></div>
+                  </dl>
+                </div>
+              </details>
+              <details>
+                <summary><span>Shots</span><span class="summary-hint">4 timed cuts</span></summary>
+                <ol class="timeline detail-body">
+                  <li><time>00–03.5s</time><p>Medium shot of both men standing by a mooring bollard on the ship’s deck, with open ocean and a dark, cloudy sky behind them.</p></li>
+                  <li><time>03.5–08.5s</time><p>Medium close-up of the two men, framed against a chain-link fence and the white exterior of the ship’s cabin.</p></li>
+                  <li><time>08.5–10.5s</time><p>Wider medium shot of the men against open water and sky.</p></li>
+                  <li><time>10.5–15s</time><p>Medium close-up against the fence and cabin exterior.</p></li>
+                </ol>
+              </details>
+              <details>
+                <summary><span>Speech</span><span class="summary-hint">Timed dialogue</span></summary>
+                <div class="transcript detail-body">
+                  <p><time>00.0–04.0</time><strong>Character 1</strong><span>It’s exactly square with Teddy Daniels, the man, the legend, I’ll give you that.</span></p>
+                  <p><time>04.0–07.4</time><strong>Character 2</strong><span>What the hell you boys smoking over there in Portland anyway?</span></p>
+                  <p><time>07.4–10.0</time><strong>Character 1</strong><span>Seattle. I came from the office in Seattle.</span></p>
+                  <p class="silence"><time>10.0–12.6</time><strong>No speech</strong></p>
+                  <p><time>12.6–15.0</time><strong>Character 1</strong><span>How long you been with the Marshals?</span></p>
+                </div>
+              </details>
+              <details>
+                <summary><span>Sound</span><span class="summary-hint">Ambient audio</span></summary>
+                <p class="detail-body sound-copy">Persistent sound of rushing wind and the low rumble of a ship engine moving through water.</p>
+              </details>
+            </div>
+          </article>
+
+          <article class="case-card reveal" data-case="03">
+            <header class="case-header">
+              <div>
+                <p class="case-index">15 seconds</p>
+                <h3>A tense, intimate exchange</h3>
+              </div>
+              <span class="case-tag">5 shots</span>
+            </header>
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" aria-label="Generated tense indoor conversation">
+                <source src="assets/videos/03-injured-couple.mp4" type="video/mp4" />
+                Your browser does not support embedded MP4 video.
+              </video>
+              <span class="duration-badge" aria-hidden="true">00:15</span>
+            </div>
+            <div class="case-details" data-prompt-details>
+              <details>
+                <summary><span>Visual</span><span class="summary-hint">Scene &amp; characters</span></summary>
+                <div class="detail-body">
+                  <p>A tense, intimate interaction indoors featuring close-up shots of two injured individuals in a dimly lit setting.</p>
+                  <dl class="character-list">
+                    <div><dt>Character 1</dt><dd>A woman with dark hair, a bloody nose, tearful eyes, wearing small stud earrings and dark clothing.</dd></div>
+                    <div><dt>Character 2</dt><dd>A man with short blonde hair, wearing a gray suit jacket over a blue shirt, with two distinct scratches on his left cheek.</dd></div>
+                  </dl>
+                </div>
+              </details>
+              <details>
+                <summary><span>Shots</span><span class="summary-hint">5 timed cuts</span></summary>
+                <ol class="timeline detail-body">
+                  <li><time>00–02.5s</time><p>Close-up of Character 1 resting her head, crying, and pressing a white tissue to her bleeding nose.</p></li>
+                  <li><time>02.5–06.5s</time><p>Close-up of Character 2 leaning in and looking downwards.</p></li>
+                  <li><time>06.5–08.5s</time><p>Return to Character 1 holding the tissue.</p></li>
+                  <li><time>08.5–12s</time><p>Close-up of Character 2 looking down.</p></li>
+                  <li><time>12–15s</time><p>Character 2 softens into a faint smile.</p></li>
+                </ol>
+              </details>
+              <details>
+                <summary><span>Speech</span><span class="summary-hint">Timed dialogue</span></summary>
+                <div class="transcript detail-body">
+                  <p><time>00.0–01.0</time><strong>Character 1</strong><span>Why?</span></p>
+                  <p><time>01.0–02.7</time><strong>Character 2</strong><span>I’ll go see him.</span></p>
+                  <p><time>02.7–03.3</time><strong>Character 1</strong><span>And?</span></p>
+                  <p><time>03.3–06.6</time><strong>Character 2</strong><span>I’ll give him some bruises of his own and tell him to look for a guy called Teddy.</span></p>
+                  <p><time>06.6–08.3</time><strong>Character 1</strong><span>Oh, he’ll kill you, Lenny.</span></p>
+                  <p class="silence"><time>08.3–10.8</time><strong>No speech</strong></p>
+                  <p><time>10.8–15.0</time><strong>Character 2</strong><span>My wife used to call me Lenny. Yeah, I hated it.</span></p>
+                </div>
+              </details>
+              <details>
+                <summary><span>Sound</span><span class="summary-hint">Ambient audio</span></summary>
+                <p class="detail-body sound-copy">Quiet indoor room tone.</p>
+              </details>
+            </div>
+          </article>
+
+          <article class="case-card reveal" data-case="04">
+            <header class="case-header">
+              <div>
+                <p class="case-index">15 seconds</p>
+                <h3>An heirloom in the stone hall</h3>
+              </div>
+              <span class="case-tag">4 shots</span>
+            </header>
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" aria-label="Generated conversation in a stone hall">
+                <source src="assets/videos/04-stone-hall.mp4" type="video/mp4" />
+                Your browser does not support embedded MP4 video.
+              </video>
+              <span class="duration-badge" aria-hidden="true">00:15</span>
+            </div>
+            <div class="case-details" data-prompt-details>
+              <details>
+                <summary><span>Visual</span><span class="summary-hint">Scene &amp; characters</span></summary>
+                <div class="detail-body">
+                  <p>Two men interact in a brightly lit stone hall with dark pillars.</p>
+                  <dl class="character-list">
+                    <div><dt>Character 1</dt><dd>Adult male with long wavy light brown hair, wearing a brown tunic.</dd></div>
+                    <div><dt>Character 2</dt><dd>Younger male with curly light brown hair, wearing a black tunic with a silver tree emblem over chainmail.</dd></div>
+                  </dl>
+                </div>
+              </details>
+              <details>
+                <summary><span>Shots</span><span class="summary-hint">4 timed cuts</span></summary>
+                <ol class="timeline detail-body">
+                  <li><time>00–07s</time><p>Close-up of Character 1 looking slightly downward while reacting.</p></li>
+                  <li><time>07–09s</time><p>Close-up of Character 2 looking upwards off-screen and reacting.</p></li>
+                  <li><time>09–12.5s</time><p>Close-up of Character 1 looking forward and reacting.</p></li>
+                  <li><time>12.5–15s</time><p>High-angle over-the-shoulder shot from behind Character 1, looking down at Character 2.</p></li>
+                </ol>
+              </details>
+              <details>
+                <summary><span>Speech</span><span class="summary-hint">Timed dialogue</span></summary>
+                <div class="transcript detail-body">
+                  <p><time>00.0–02.1</time><strong>Character 1</strong><span>Once belonged to a young boy of the city.</span></p>
+                  <p><time>02.1–08.1</time><strong>Character 1</strong><span>Very foolish one, who wasted many hours slaying dragons and standing to his studies.</span></p>
+                  <p><time>08.1–09.1</time><strong>Character 2</strong><span>This was yours?</span></p>
+                  <p><time>09.1–12.8</time><strong>Character 1</strong><span>Yes, it was mine. My father had it made for me.</span></p>
+                  <p><time>12.8–15.0</time><strong>Character 2</strong><span>Well.</span></p>
+                </div>
+              </details>
+              <details>
+                <summary><span>Sound</span><span class="summary-hint">Ambient audio</span></summary>
+                <p class="detail-body sound-copy">Faint, somber orchestral music and quiet room tone.</p>
+              </details>
+            </div>
+          </article>
+
+          <article class="case-card reveal" data-case="05">
+            <header class="case-header">
+              <div>
+                <p class="case-index">15 seconds</p>
+                <h3>A string-theory confession</h3>
+              </div>
+              <span class="case-tag">5 shots</span>
+            </header>
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" aria-label="Generated confession in an elegant room">
+                <source src="assets/videos/05-string-theory-confession.mp4" type="video/mp4" />
+                Your browser does not support embedded MP4 video.
+              </video>
+              <span class="duration-badge" aria-hidden="true">00:15</span>
+            </div>
+            <div class="case-details" data-prompt-details>
+              <details>
+                <summary><span>Visual</span><span class="summary-hint">Scene &amp; characters</span></summary>
+                <div class="detail-body">
+                  <p>An intense interaction taking place in an elegantly decorated room with warm lighting, focusing on an exchange between an older woman and a man, with another woman seen separately in an adjacent space.</p>
+                  <dl class="character-list">
+                    <div><dt>Character 1</dt><dd>Older female with her hair styled in an updo, wearing a white top and a wide, layered gold choker.</dd></div>
+                    <div><dt>Character 2</dt><dd>Younger female with dark curly hair worn up, wearing a dark green top and a yellow shawl over her right shoulder.</dd></div>
+                    <div><dt>Character 3</dt><dd>Adult male with short dark hair, wearing a black shirt with gold buttons and a black suit jacket.</dd></div>
+                  </dl>
+                </div>
+              </details>
+              <details>
+                <summary><span>Shots</span><span class="summary-hint">5 timed cuts</span></summary>
+                <ol class="timeline detail-body">
+                  <li><time>00–03s</time><p>Medium close-up of Character 1 leaning close to Character 3, who is facing away from the camera, her face near his ear.</p></li>
+                  <li><time>03–05s</time><p>Medium shot of Character 2 standing alone in a hallway, looking off-screen with a somber expression.</p></li>
+                  <li><time>05–10s</time><p>Medium close-up of Character 1 sitting upright and looking earnestly at Character 3, whose back is to the camera.</p></li>
+                  <li><time>10–12s</time><p>Medium close-up of Character 3 sitting quietly and looking forward, with the shoulder and arm of Character 1 partially visible in the foreground.</p></li>
+                  <li><time>12–15s</time><p>Medium close-up of Character 1 gesturing actively with her hands while facing Character 3.</p></li>
+                </ol>
+              </details>
+              <details>
+                <summary><span>Speech</span><span class="summary-hint">Voice direction &amp; timed dialogue</span></summary>
+                <div class="detail-body">
+                  <p class="voice-caption"><strong>Voice direction.</strong> Character 1 speaks with a mature, slightly raspy female voice, starting with a hushed whisper before shifting to an intense normal speaking volume.</p>
+                  <div class="transcript">
+                    <p><time>00.0–01.5</time><strong>Character 1</strong><span>I killed Father.</span></p>
+                    <p class="silence"><time>01.5–04.5</time><strong>No speech</strong></p>
+                    <p><time>04.5–10.5</time><strong>Character 1</strong><span>Do you know that there’s a string theory? Do you know what that means? That there are 11, 11 strings.</span></p>
+                    <p><time>10.5–15.0</time><strong>Character 1</strong><span>It hasn’t been proven yet, but that’s wink. It’s sort of strings, you know? Wink.</span></p>
+                  </div>
+                </div>
+              </details>
+              <details>
+                <summary><span>Sound</span><span class="summary-hint">Ambient audio</span></summary>
+                <p class="detail-body sound-copy">A quiet, persistent indoor room tone.</p>
+              </details>
+            </div>
+          </article>
+
+          <article class="case-card reveal" data-case="06">
+            <header class="case-header">
+              <div>
+                <p class="case-index">15 seconds</p>
+                <h3>Rules outside the dressing room</h3>
+              </div>
+              <span class="case-tag">5 shots</span>
+            </header>
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" aria-label="Generated dressing-room conversation">
+                <source src="assets/videos/06-dressing-room-rules.mp4" type="video/mp4" />
+                Your browser does not support embedded MP4 video.
+              </video>
+              <span class="duration-badge" aria-hidden="true">00:15</span>
+            </div>
+            <div class="case-details" data-prompt-details>
+              <details>
+                <summary><span>Visual</span><span class="summary-hint">Scene &amp; characters</span></summary>
+                <div class="detail-body">
+                  <p>Two men stand in a hallway just outside a brightly lit dressing room, facing a man in makeup inside.</p>
+                  <dl class="character-list">
+                    <div><dt>Character 1</dt><dd>Older male, short gray hair, wearing glasses, a gray suit jacket, a light collared shirt, and a dark tie.</dd></div>
+                    <div><dt>Character 2</dt><dd>Adult male with full clown face makeup and green hair, wearing a red suit jacket, a yellow waistcoat, and a green shirt with a white collar.</dd></div>
+                  </dl>
+                </div>
+              </details>
+              <details>
+                <summary><span>Shots</span><span class="summary-hint">5 timed cuts</span></summary>
+                <ol class="timeline detail-body">
+                  <li><time>00–02.5s</time><p>Close-up of Character 1 standing in a hallway, looking slightly off-camera with a serious expression.</p></li>
+                  <li><time>02.5–05.5s</time><p>Medium shot of Character 2 standing inside a dressing room with vanity lights, smiling and looking toward the doorway, viewed past the shoulders of Character 1 and another man.</p></li>
+                  <li><time>05.5–08s</time><p>Medium close-up of Character 1 and a bearded man with glasses standing together in the hallway, both looking toward the right into the dressing room.</p></li>
+                  <li><time>08–11s</time><p>Medium shot from the same angle as shot 2, focusing on Character 2 looking attentively at the men in the doorway.</p></li>
+                  <li><time>11–15s</time><p>Character 2 briefly changes his expression to react and maintains a slight smile, still viewed from the perspective of the doorway.</p></li>
+                </ol>
+              </details>
+              <details>
+                <summary><span>Speech</span><span class="summary-hint">Voice direction &amp; timed dialogue</span></summary>
+                <div class="detail-body">
+                  <p class="voice-caption"><strong>Voice direction.</strong> Character 1 has an authoritative, steady older male voice, Character 2 has a soft, slightly raspy male voice, and the background features another male voice.</p>
+                  <div class="transcript">
+                    <p><time>00.0–02.4</time><strong>Background</strong><span>Gene, it’s gonna work, it’s gonna work.</span></p>
+                    <p><time>02.4–04.1</time><strong>Character 1</strong><span>We’re gonna go with it.</span></p>
+                    <p><time>04.1–05.8</time><strong>Background</strong><span>Thank you, Murph.</span></p>
+                    <p><time>05.8–11.0</time><strong>Character 1</strong><span>Couple of rules, though. No cursing, no raw material. We do a clean show, okay?</span></p>
+                    <p><time>11.0–12.3</time><strong>Character 2</strong><span>I love Dr. Sally.</span></p>
+                    <p><time>12.3–15.0</time><strong>Character 1</strong><span>Good, good, good. Someone will come and get you, okay?</span></p>
+                  </div>
+                </div>
+              </details>
+              <details>
+                <summary><span>Sound</span><span class="summary-hint">Ambient audio</span></summary>
+                <p class="detail-body sound-copy">Faint continuous room tone.</p>
+              </details>
+            </div>
+          </article>
+
+          <article class="case-card reveal" data-case="07" id="four-character-living-room">
+            <header class="case-header">
+              <div>
+                <p class="case-index">Results</p>
+                <h3>A conversation about Nina</h3>
+              </div>
+              <span class="case-tag">4 characters</span>
+            </header>
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" aria-label="Four-character living-room conversation">
+                <source src="assets/videos/07-four-character-living-room.mp4" type="video/mp4" />
+                Your browser does not support embedded MP4 video.
+              </video>
+              <span class="duration-badge" aria-hidden="true">00:15</span>
+            </div>
+            <div class="case-details" data-prompt-details>
+              <details>
+                <summary><span>Screenplay excerpt</span><span class="summary-hint">Shots &amp; dialogue</span></summary>
+                <div class="detail-body">
+                  <p>Four people talk in a quiet living room. Each shot follows a different character.</p>
+                  <ol class="timeline">
+                    <li><time>00–02.5s</time><p>Character 1, an older man, looks down from a leather chair.</p></li>
+                    <li><time>02.5–06.5s</time><p>Character 2, a boy in a green hoodie, sits on the couch.</p></li>
+                    <li><time>06.5–12s</time><p>Character 3, a woman in a brown cardigan, looks to her right.</p></li>
+                    <li><time>12–15s</time><p>Character 4, a man in a dark blazer, gestures slightly from the couch.</p></li>
+                  </ol>
+                  <div class="transcript">
+                    <p><time>00.0–01.2</time><strong>Character 1</strong><span>Do you know Nina?</span></p>
+                    <p class="silence"><time>01.2–04.4</time><strong>No speech</strong></p>
+                    <p><time>04.4–06.2</time><strong>Character 2</strong><span>She was my teacher last year.</span></p>
+                    <p class="silence"><time>06.2–08.3</time><strong>No speech</strong></p>
+                    <p><time>08.3–09.7</time><strong>Character 3</strong><span>Nina Cabot.</span></p>
+                    <p><time>09.7–12.7</time><strong>Character 4</strong><span>His homeroom teacher. From last year.</span></p>
+                    <p><time>12.7–15.0</time><strong>Character 3</strong><span>When he was in the low class.</span></p>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <article class="case-card reveal" data-case="08" id="glowing-table-lab">
+            <header class="case-header">
+              <div>
+                <p class="case-index">Découpage</p>
+                <h3>A glowing table in the lab</h3>
+              </div>
+              <span class="case-tag">4 characters</span>
+            </header>
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" aria-label="Four-character conversation in a dim laboratory, Découpage">
+                <source src="assets/videos/08-glowing-table-lab.mp4" type="video/mp4" />
+                Your browser does not support embedded MP4 video.
+              </video>
+              <span class="duration-badge" aria-hidden="true">00:15</span>
+            </div>
+            <div class="case-details" data-prompt-details>
+              <details>
+                <summary><span>Screenplay excerpt</span><span class="summary-hint">Shots &amp; dialogue</span></summary>
+                <div class="detail-body">
+                  <p>Four people gather around a glowing table in a dim, makeshift lab.</p>
+                  <ol class="timeline">
+                    <li><time>00–03s</time><p>Character 1, a young blond man, watches Character 2 lean over the table.</p></li>
+                    <li><time>03–06s</time><p>Character 3 stands beside Character 4, a sheriff. Character 2 is seen from behind.</p></li>
+                    <li><time>06–08s</time><p>Character 2 looks down, with Character 1 partly in view.</p></li>
+                    <li><time>08–11.5s</time><p>Character 3 looks intently off-camera.</p></li>
+                    <li><time>11.5–15s</time><p>Back at the table, Character 2 looks toward Character 1, who reacts.</p></li>
+                  </ol>
+                  <div class="transcript">
+                    <p><time>00.0–02.3</time><strong>Character 2</strong><span>an artificially intelligent being.</span></p>
+                    <p><time>02.3–06.2</time><strong>Character 3</strong><span>Then why keep it secret? I mean, this has to be one of the greatest scientific breakthroughs of the modern age.</span></p>
+                    <p><time>06.2–11.3</time><strong>Character 2</strong><span>So is the atomic bomb. Doesn't mean they're ready for it. Truth is,</span></p>
+                    <p><time>11.3–13.5</time><strong>Character 2</strong><span>I didn't see if Callister could assimilate.</span></p>
+                    <p><time>13.5–15.0</time><strong>Character 1</strong><span>So?</span></p>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="role-assignment-section" id="role-assignment" aria-labelledby="role-assignment-title">
+        <div class="section-heading reveal">
+          <div>
+            <p class="section-kicker">Directorial Lip-sync Mechanism · Speaker Assignment</p>
+            <h2 id="role-assignment-title">Assigning dialogue to the intended character</h2>
+            <p class="section-description">
+              The scene and dialogue stay fixed; only the intended speaker changes.
+            </p>
+          </div>
+        </div>
+
+        <article class="controller-case reveal">
+          <header class="lip-sync-case-header">
+            <div>
+              <p class="case-index">Matched generations</p>
+              <h3>One conversation, two speaker schedules</h3>
+            </div>
+            <span class="case-tag">Speaker labels only</span>
+          </header>
+          <div class="controller-grid controller-grid-pair">
+            <div class="controller-arm">
+              <div class="controller-arm-title">
+                <span>01 · Schedule A</span>
+                <h4>Original speaker assignment</h4>
+                <p>Character 1 → Character 2 → Character 1</p>
+              </div>
+              <div class="video-frame">
+                <video controls playsinline preload="metadata" aria-label="Generation with the original speaker assignment">
+                  <source src="assets/videos/role-assignment-a.mp4" type="video/mp4" />
+                  Your browser does not support embedded MP4 video.
+                </video>
+                <span class="duration-badge" aria-hidden="true">00:15</span>
+              </div>
+            </div>
+            <div class="controller-arm">
+              <div class="controller-arm-title">
+                <span>02 · Schedule B</span>
+                <h4>Reversed speaker assignment</h4>
+                <p>Character 2 → Character 1 → Character 2</p>
+              </div>
+              <div class="video-frame">
+                <video controls playsinline preload="metadata" aria-label="Generation with the reversed speaker assignment">
+                  <source src="assets/videos/role-assignment-b.mp4" type="video/mp4" />
+                  Your browser does not support embedded MP4 video.
+                </video>
+                <span class="duration-badge" aria-hidden="true">00:15</span>
+              </div>
+            </div>
+          </div>
+          <div class="controller-focus">
+            <div>
+              <span>Schedule A</span>
+              <p>Character 1 speaks from 0–4s, Character 2 from 4–10s, and Character 1 from 10–15s.</p>
+            </div>
+            <div>
+              <span>Schedule B</span>
+              <p>Character 2 speaks from 0–4s, Character 1 from 4–10s, and Character 2 from 10–15s.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="long-form-section" id="long-form" aria-labelledby="long-form-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Long-form Results</p>
+            <h2 id="long-form-title">60-second generations</h2>
+            <p class="section-description">Four selected minute-long conversations with complete screenplay breakdowns.</p>
+          </div>
+          <div class="detail-controls" aria-label="Long-form prompt detail controls">
+            <button type="button" data-details-action="open">Expand prompts</button>
+            <button type="button" data-details-action="close">Collapse all</button>
+          </div>
+        </div>
+        <div class="long-form-grid" id="long-form-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="controller-section" id="controller-ablation" aria-labelledby="controller-title">
+        <div class="controller-heading reveal">
+          <div>
+            <p class="section-kicker">Directorial Lip-sync Mechanism · Off-Screen Dialogue</p>
+            <h2 id="controller-title">Lip Sync Control</h2>
+            <p>Selective routing keeps the visible listener quiet while preserving the audiovisual context needed across shots.</p>
+          </div>
+        </div>
+
+        <article class="controller-case reveal">
+          <header class="lip-sync-case-header">
+            <div>
+              <p class="case-index">Full 15-second sequence</p>
+              <h3>Off-screen dialogue and cross-shot consistency</h3>
+            </div>
+            <span class="case-tag">Inspect Shots 2 &amp; 4</span>
+          </header>
+          <div class="controller-grid controller-grid-four">
+            <div class="controller-arm">
+              <div class="controller-arm-title"><span>01 · Standard generation</span><h4>Without directorial control</h4><p>No listener-specific routing</p></div>
+              <div class="video-frame"><video controls playsinline preload="metadata" aria-label="Full sequence generated without directorial lip-sync control"><source src="assets/videos/lip-sync-standard.mp4" type="video/mp4" /></video><span class="duration-badge" aria-hidden="true">00:15</span></div>
+            </div>
+            <div class="controller-arm">
+              <div class="controller-arm-title"><span>02 · Text instruction</span><h4>Prompt-only</h4><p>Same checkpoint, separate run</p></div>
+              <div class="video-frame"><video controls playsinline preload="metadata" aria-label="Full sequence with a prompt asking the listener to stay silent"><source src="assets/videos/lip-sync-prompt-only.mp4" type="video/mp4" /></video><span class="duration-badge" aria-hidden="true">00:15</span></div>
+            </div>
+            <div class="controller-arm controller-arm-ablation">
+              <div class="controller-arm-title"><span>03 · Structural ablation</span><h4>Skip A2V</h4><p>Audio-to-video interaction disabled in Shots 2 and 4</p></div>
+              <div class="video-frame"><video controls playsinline preload="metadata" aria-label="Full sequence with audio-to-video interaction disabled in Shots 2 and 4"><source src="assets/videos/lip-sync-skip-a2v.mp4" type="video/mp4" /></video><span class="duration-badge" aria-hidden="true">00:15</span></div>
+            </div>
+            <div class="controller-arm controller-arm-featured">
+              <div class="controller-arm-title"><span>04 · Our mechanism</span><h4>With directorial control</h4><p>Selective listener routing</p></div>
+              <div class="video-frame"><video controls playsinline preload="metadata" aria-label="Full sequence generated with directorial lip-sync control"><source src="assets/videos/lip-sync-directed.mp4" type="video/mp4" /></video><span class="duration-badge" aria-hidden="true">00:15</span></div>
+            </div>
+          </div>
+          <div class="controller-focus">
+            <div>
+              <span>Shot 2 · Off-screen dialogue</span>
+              <p>Character 1 begins “She woke up and goes…” off screen while Character 2 remains visible. Our selective routing keeps the listener's facial motion consistent with the shot.</p>
+              <p>At the off-screen cue in Shot 2 (5.8–6.5 s), the listener still moves his mouth in the prompt-only rerun.</p>
+            </div>
+            <div class="controller-focus-key">
+              <span>Skip A2V · Shot 2</span>
+              <p>In Shot 2 of the Skip A2V result, the visible listener makes spurious speech-like mouth movements during off-screen dialogue. The character’s appearance also varies between Shots 2 and 4, reducing cross-shot character consistency in this example.</p>
+            </div>
+          </div>
+          <div class="case-details" data-prompt-details>
+            <details>
+              <summary><span>Original screenplay prompt</span></summary>
+              <pre class="detail-body controller-prompt">[VISUAL]
+[global caption] Two men are engaged in a humorous interaction indoors in a dimly lit room.
+[character1] Older male, brown hair, full beard, wearing wire-rimmed glasses, a light tan jacket, and a blue button-down shirt.
+[character2] Younger male, short blonde hair, wearing a grey t-shirt.
+[per shot caption]
+[shot 1] From 0 to 2 seconds, A medium close-up of [character1] smiling warmly and reacting while looking slightly off-camera.
+[shot 2] From 2 to 6.5 seconds, A close-up of [character2] leaning back and laughing with his eyes closed.
+[shot 3] From 6.5 to 12.5 seconds, A medium close-up of [character1] as he reacts, smiles, touches his head, rests his face on his hand, and laughs. A yellow filing cabinet is visible in the background.
+[shot 4] From 12.5 to 15 seconds, A close-up of [character2] continuing to laugh heartily with his eyes closed.
+[SPEECH]
+[global caption] [character1] has a mature, expressive male voice. [character2] has a younger male voice.
+[00.0-02.2][character1] One night, it was so loud, it woke the dog up.
+[02.2-05.8] &lt;NO SPEECH&gt;
+[05.8-09.2][character1] She woke up and goes, Was that you? See, I didn&#x27;t have the heart to tell.
+[09.2-10.4][character2] Oh, God.
+[10.4-11.9][character1] She woke herself up.
+[11.9-15.0] &lt;NO SPEECH&gt;
+[SOUND]
+[global caption] None</pre>
+            </details>
+          </div>
+        </article>
+
+        <article class="controller-case reveal" id="lip-sync-case-128" aria-labelledby="lip-sync-case-128-title">
+          <header class="lip-sync-case-header">
+            <div>
+              <p class="case-index">Case 128</p>
+              <h3 id="lip-sync-case-128-title">A conversation by a lamp</h3>
+            </div>
+          </header>
+          <div class="controller-grid controller-grid-four">
+            <div class="controller-arm">
+              <div class="controller-arm-title"><h4>Native</h4><p>Standard generation</p></div>
+              <div class="video-frame">
+                <video controls playsinline preload="metadata" aria-label="Native result for the conversation by a lamp">
+                  <source src="assets/videos/lip-sync-case-128-native.mp4" type="video/mp4" />
+                </video>
+                <span class="duration-badge" aria-hidden="true">00:15</span>
+              </div>
+            </div>
+            <div class="controller-arm">
+              <div class="controller-arm-title"><h4>Prompt-only</h4><p>Off-screen dialogue instructions</p></div>
+              <div class="video-frame">
+                <video controls playsinline preload="metadata" aria-label="Prompt-only result for the conversation by a lamp">
+                  <source src="assets/videos/lip-sync-case-128-prompt-only.mp4" type="video/mp4" />
+                </video>
+                <span class="duration-badge" aria-hidden="true">00:15</span>
+              </div>
+            </div>
+            <div class="controller-arm controller-arm-ablation">
+              <div class="controller-arm-title"><h4>Skip A2V</h4><p>Structural ablation</p></div>
+              <div class="video-frame">
+                <video controls playsinline preload="metadata" aria-label="Skip A2V result for the conversation by a lamp">
+                  <source src="assets/videos/lip-sync-case-128-skip-a2v.mp4" type="video/mp4" />
+                </video>
+                <span class="duration-badge" aria-hidden="true">00:15</span>
+              </div>
+            </div>
+            <div class="controller-arm controller-arm-featured">
+              <div class="controller-arm-title"><h4>Ours</h4><p>Selective listener routing</p></div>
+              <div class="video-frame">
+                <video controls playsinline preload="metadata" aria-label="Ours result for the conversation by a lamp">
+                  <source src="assets/videos/lip-sync-case-128-ours.mp4" type="video/mp4" />
+                </video>
+                <span class="duration-badge" aria-hidden="true">00:15</span>
+              </div>
+            </div>
+          </div>
+          <div class="controller-focus">
+            <div>
+              <span>Shot 2 · 3.0–3.9 s</span>
+              <p>The screenplay keeps the older man speaking off screen as the camera cuts to the younger listener.</p>
+            </div>
+            <div>
+              <span>Shot 4 · 13.0–14.1 s</span>
+              <p>The younger man replies off screen while the camera stays on the older listener.</p>
+            </div>
+          </div>
+          <div class="case-details" data-prompt-details>
+            <details>
+              <summary><span>Original screenplay prompt</span></summary>
+              <pre class="detail-body controller-prompt">[VISUAL]
+[global caption] Two men are having a serious interaction in a dimly lit room with a warm-toned lamp visible in the background.
+[character1] An older Black man with a graying afro and mustache, wearing glasses, a white collared shirt, and a dark vest.
+[character2] A younger White man with short blond hair and facial stubble, wearing a light gray t-shirt.
+[per shot caption]
+[shot 1] From 0 to 3 seconds, A close-up of [character1] looking downward, moving his head slightly as he reacts.
+[shot 2] From 3 to 6.5 seconds, A close-up of [character2] looking slightly off-camera with a serious expression while interacting.
+[shot 3] From 6.5 to 11 seconds, A close-up of [character1] looking downward in the dim light, nodding slightly in silence.
+[shot 4] From 11 to 15 seconds, A continuation of the close-up on [character1] as he remains focused downward, changing his expression.
+[SPEECH]
+[global caption] [character1] has a low, calm older male voice, while [character2] has a steady younger male voice.
+[00.0-03.9][character1] Attrition. It&#x27;s when you regret your sins, but not for love of God.
+[03.9-06.7][character2] Unlike because someone&#x27;s sticking a fucking gun in your face.
+[06.7-07.4][character1] Mm-hmm.
+[07.4-10.6] &lt;NO SPEECH&gt;
+[10.6-13.0][character1] No fainting for totally unrelated victims.
+[13.0-14.1][character2] Yeah.
+[14.1-15.0][character1] And no...
+[SOUND]
+[global caption] Quiet room tone with a faint continuous hum.</pre>
+            </details>
+          </div>
+        </article>
+      </section>
+
+      <section class="abstract-section" id="abstract" aria-labelledby="abstract-title">
+        <div class="abstract-label">
+          <p class="section-kicker">Paper</p>
+          <h2 id="abstract-title">Abstract</h2>
+        </div>
+        <p>
+          In cinematic storytelling, sound and visual transitions do not always coincide in lockstep: dialogue frequently bridges across cuts to reveal reactions or introduces new scenes via J- and L-cuts, while deliberate silences pace the scene. Existing audio-visual generative frameworks, however, lack explicit mechanisms to coordinate independent visual and acoustic timing over extended horizons. As narrative duration and shot complexity scale, these systems struggle to maintain long-range dialogue pacing—often hallucinating speech during intended silences or erroneously driving mouth movements on silent listeners. To enable fine-grained cinematic control, we present DÉCOUPAGE, a screenplay-driven framework for long-form, multi-shot, and multi-character joint audio-video generation. Rather than coupling modality boundaries by default, DÉCOUPAGE uncouples generation into independently bounded visual and acoustic tracks governed by persistent character identities. DÉCOUPAGE builds on a joint audio-video diffusion model with dual-schedule temporal cross-attention, incorporating a directorial Lip-sync mechanism that selectively decouples speech conditioning from visual facial dynamics during off-screen dialogue. On multi-shot conversational benchmarks, DÉCOUPAGE achieves precise control over shot transitions, audio timing, and visibility-aware lip synchronization, directing 15- to 60-second screenplay-driven audio-video generation with multimodal coherence.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <span>DÉCOUPAGE</span>
+      <span>Supplementary Material</span>
+    </footer>
+  </body>
+</html>
