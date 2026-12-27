@@ -11,19 +11,21 @@ locale                   : "en-US"
 title                    : "WANG Yifan"
 title_separator          : "-"
 name                     : &name "WANG Yifan"
-description              : &description "WANG Yifan at HKUST | HKPFS awardee | Generative AI, human motion generation, video generation, and multimodal learning"
+description              : &description "Yifan Wang is a PhD student at HKUST studying controllable audio-video generation, video realism and human motion."
 keywords                 :
   - WANG Yifan
   - Wang Yifan HKUST
   - Yifan Wang HKUST
   - HKUST
   - HKPFS
+  - controllable audio-video generation
+  - Découpage
   - generative AI
   - multimodal learning
   - human motion generation
 url                      : https://wyf0824.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
-repository               : "academicpages/academicpages.github.io"
+repository               : "wyf0824/wyf0824.github.io"
 
 # Site Author - The following control what appear as part of the author content on the side bar.
 #               If a field is blank the icon and link will not appear, otherwise it will be shown.
@@ -33,9 +35,9 @@ author:
   avatar           : "Weixin Image_20240818205805.jpg"
   name             : "WANG Yifan"
   pronouns         : # example: "she/her"  
-  bio              : "<p>Incoming PhD @ HKUST (Fall 2026)<br>Supervised by <a href='https://cqf.io/'>Prof. Chen Qifeng</a><br>HKPFS Awardee<br>Research Intern @ Ant Group</p>"
+  bio              : "PhD student at HKUST<br>Hong Kong PhD Fellow<br>Research intern at Ant Group"
   location         : "Hong Kong"
-  employer         : "Ant Group (Intern) / HKUST"
+  employer         :
   uri              : "https://wyf0824.github.io"
   email            : "ywangpa@connect.ust.hk" 
 
@@ -52,7 +54,7 @@ author:
   # bitbucket        : # Username - Update with your username on the site
   # codepen          : # Username
   # dribbble         : # Username
-  github           : "wangyifanust"
+  github           : "wyf0824"
   # kaggle           : # Username  
   # stackoverflow    : # User number or user number and name (i.e., use "1" or "1/jeff-atwood")    
 
@@ -144,7 +146,7 @@ facebook:
   username               :
   app_id                 :
   publisher              :
-og_image                 : "profile.png" # Open Graph/Twitter default site image
+og_image                 : "Weixin%20Image_20240818205805.jpg"
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
 social:
@@ -154,7 +156,7 @@ social:
     - "https://wyf0824.github.io"
     - "https://scholar.google.com/citations?user=EK2GPBEAAAAJ&hl=en&oi=sra"
     - "https://www.linkedin.com/in/yifan-wang-56b704256/"
-    - "https://github.com/wangyifanust"
+    - "https://github.com/wyf0824"
 
 
 # Analytics

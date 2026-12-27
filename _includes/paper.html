@@ -1,0 +1,20 @@
+<div class="publication-card">
+  {% unless include.detail %}
+    <p class="publication-card__venue">{{ paper.venue }}</p>
+    <h3><a href="{{ paper.url }}">{{ paper.title }}</a></h3>
+  {% endunless %}
+  {% if include.full %}
+    {% capture byline %}<strong>Yifan Wang</strong>{% if paper.co_first %} (co-first author){% endif %}{% endcapture %}
+    <p class="publication-card__authors">{{ paper.authors | replace: 'Yifan Wang', byline }}</p>
+  {% endif %}
+  {% if paper.poster %}
+    <a href="{{ paper.project }}"><img src="{{ paper.poster }}" alt="Watch The Trumpet Deal, a one-minute scene generated with Découpage" loading="lazy"></a>
+  {% endif %}
+  <p>{{ paper.excerpt | strip_html }}</p>
+  <div class="publication-card__links">
+    <a href="{{ paper.paperurl }}">Paper</a>
+    {% if paper.project %}<a href="{{ paper.project }}">Project{% if paper.poster %} &amp; demos{% endif %}</a>{% endif %}
+    {% if paper.code %}<a href="{{ paper.code }}">Code</a>{% endif %}
+    {% if paper.weights %}<a href="{{ paper.weights }}">Model weights</a>{% endif %}
+  </div>
+</div>

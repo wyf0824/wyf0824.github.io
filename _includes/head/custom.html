@@ -35,9 +35,9 @@
   "name": "WANG Yifan",
   "alternateName": ["Yifan Wang", "Wang Yifan"],
   "url": "{{ site.url }}",
-  "image": "{{ '/images/profile.png' | prepend: base_path }}",
+  "image": "{{ site.author.avatar | uri_escape | prepend: '/images/' | prepend: base_path }}",
   "email": "mailto:{{ site.author.email }}",
-  "jobTitle": "Incoming PhD Student",
+  "jobTitle": "PhD Student",
   "description": "{{ page.seo_description | default: site.description }}",
   "homeLocation": {
     "@type": "Place",

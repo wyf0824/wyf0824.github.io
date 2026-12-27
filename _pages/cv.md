@@ -1,58 +1,59 @@
 ---
-layout: archive
-title: ""
+layout: single
+title: "Curriculum Vitae"
 permalink: /cv/
 author_profile: true
 redirect_from:
   - /resume
 ---
 
-{% include base_path %}
-
 ## Education
 
-**Hong Kong University of Science and Technology (HKUST)**  
-Ph.D. in Computer Science and Engineering *(incoming, Fall 2026)*  
-Supervisor: [Prof. Chen Qifeng](https://cqf.io/)
+**PhD in Computer Science** · HKUST · Sep 2026 – present<br>
+Advised by [Prof. Qifeng Chen](https://cqf.io/). Supported by the Hong Kong PhD Fellowship Scheme and the HKUST RedBird PhD Award.
 
-**Hong Kong University of Science and Technology (HKUST)**  
-B.Sc. in Data Science and Technology (AI concentration) *(expected June 2026)*  
-Rank: Top 2nd out of 45 students | Top 10 worldwide in Data Science & AI subject ranking
+**BSc in Data Science and Technology** · HKUST · Sep 2022 – Jun 2026<br>
+Extended Major in Artificial Intelligence, First Class Honours.
 
-- Exchange: École Polytechnique Fédérale de Lausanne (EPFL) — Aug 2024 – Jan 2025
-- Exchange: UC Berkeley — Jun 2024 – Aug 2024
-- Exchange: Zhiyuan College, Shanghai Jiao Tong University (SJTU) — Jul 2023
+Exchange programmes
 
----
+- École Polytechnique Fédérale de Lausanne (EPFL) · Aug 2024 – Jan 2025
+- University of California, Berkeley · Jun – Aug 2024
+- Zhiyuan College, Shanghai Jiao Tong University · Jul 2023
 
 ## Research Experience
 
-**Ant Group** — Research Intern *(2025 – Present)*  
-Working on video-audio joint generation.
+**Research Intern, Ant Group** · Dec 2025 – present<br>
+With Dr. Hao Ouyang, I developed [Découpage](/decoupage/) to control camera cuts and dialogue independently in generated video. The model uses speaker visibility to keep silent listeners from mouthing another character’s words.
 
-**HKUST Vision & Learning Lab** — Research Assistant  
-Human motion generation supervised by Prof. Chi-Keung Tang and Prof. Yu-Wing Tai.
+**Research Assistant, HKUST** · Mar – Nov 2025<br>
+With [Prof. Qifeng Chen](https://cqf.io/), I studied how to make synthetic video look realistic while preserving the shapes and motion of objects in the original scene.
 
-**EPFL VITA Lab** — Visiting Researcher *(Aug 2024 – Jan 2025)*  
-Transformer-based models for self-supervised action recognition with Prof. Alexandre Alahi.
+**Research Assistant, EPFL VITA Lab** · Sep 2024 – Mar 2025<br>
+With [Prof. Alexandre Alahi](https://people.epfl.ch/alexandre.alahi?lang=en), I reproduced motion prediction models and explored self-supervised learning for human motion.
 
----
+**Research Assistant, HKUST** · Jan 2024 – Mar 2025<br>
+With [Prof. Chi-Keung Tang](https://cse.hkust.edu.hk/admin/people/faculty/profile/cktang) and [Prof. Yu-Wing Tai](https://yuwingtai.github.io/), I worked on conversational motion generation and studied how language models plan paths around moving obstacles.
 
-## Publications
+## Publications and Preprints
 
-**Motion-Agent: A Conversational Framework for Human Motion Generation with LLMs**  
-*International Conference on Learning Representations (ICLR), 2025*
+<ul>
+{% for paper in site.publications reversed %}
+  <li><a href="{{ paper.paperurl }}">{{ paper.title }}</a> · {{ paper.venue }}{% if paper.co_first %} · Co-first author{% endif %}</li>
+{% endfor %}
+</ul>
 
-**MotionLLM: Multimodal Motion-Language Learning with Large Language Models**  
-[[arXiv:2405.17013]](https://arxiv.org/abs/2405.17013v2)
+[Full author lists and project links](/publications/)
 
-*Two papers under review at ICLR 2026.*
+## Honours and Awards
 
----
+- Hong Kong PhD Fellowship Scheme (HKPFS)
+- HKUST RedBird PhD Award
+- Dean’s List, HKUST (Fall 2022 – Spring 2025)
+- HKUST Admission Scholarship (half tuition)
+- HKSAR Talent Development Scholarship
+- HKUST Exchange Scholarship
 
-## Honors & Awards
+## Academic Service
 
-- **Hong Kong PhD Fellowship Scheme (HKPFS)** — PhD fully funded by the Hong Kong government *(2025)*
-- Dean's List — All 4 semesters at HKUST
-- HKUST Admission Scholarship — 4 continuous years (half-tuition)
-- HKSAR Talent Scholarship
+Reviewer for ICLR (2026, 2027), CVPR (2026) and NeurIPS (2026).

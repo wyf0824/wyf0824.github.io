@@ -13,11 +13,12 @@
   @include clearfix();
   margin-bottom: 1em;
 
-  @media screen and (min-width: $sidebar-screen-min-width) {
-    height: 100vh;
+  @media screen and (min-width: $large) {
+    top: $masthead-height;
+    height: calc(100vh - #{$masthead-height});
     overflow-y: auto;               // Add scrollbar if the sidebar is too long
     position: fixed;
-    padding-top: $masthead-height;
+    padding-top: 2em;
   }
 
   @include breakpoint($large) {
@@ -79,9 +80,7 @@
 .author__avatar {
   display: table-cell;
   vertical-align: top;
-  width: 36px;
-  // set width only, for non-square avatars
-  // height: 36px;
+  width: 70px;
 
   @include breakpoint($large) {
     display: block;
@@ -90,10 +89,11 @@
   }
 
   img {
-    max-width: 175px;
+    max-width: 70px;
     border-radius: 50%;
 
     @include breakpoint($large) {
+      max-width: 175px;
       padding: 5px;
       border: 1px solid $border-color;
     }
